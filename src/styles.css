@@ -1,0 +1,148 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-mesh:
+    radial-gradient(60% 50% at 15% 10%, color-mix(in oklch, var(--primary) 35%, transparent), transparent 70%),
+    radial-gradient(50% 50% at 90% 10%, color-mix(in oklch, var(--primary-glow) 28%, transparent), transparent 70%),
+    radial-gradient(45% 60% at 50% 110%, color-mix(in oklch, var(--success) 18%, transparent), transparent 70%);
+  --shadow-glow: 0 30px 80px -30px color-mix(in oklch, var(--primary) 60%, transparent);
+  --shadow-card: 0 1px 0 0 oklch(1 0 0 / 6%) inset, 0 20px 50px -30px oklch(0 0 0 / 60%);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Deep ink navy */
+  --background: oklch(0.18 0.035 265);
+  --foreground: oklch(0.985 0.005 250);
+
+  --card: oklch(0.235 0.035 265);
+  --card-foreground: oklch(0.985 0.005 250);
+
+  --popover: oklch(0.235 0.035 265);
+  --popover-foreground: oklch(0.985 0.005 250);
+
+  /* Indigo with paired glow */
+  --primary: oklch(0.6 0.22 274);
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-glow: oklch(0.72 0.18 308);
+
+  --secondary: oklch(0.28 0.035 265);
+  --secondary-foreground: oklch(0.985 0.005 250);
+
+  --muted: oklch(0.28 0.03 265);
+  --muted-foreground: oklch(0.75 0.02 260);
+
+  --accent: oklch(0.34 0.07 277);
+  --accent-foreground: oklch(0.985 0.005 250);
+
+  --success: oklch(0.78 0.18 155);
+  --success-foreground: oklch(0.16 0.04 160);
+
+  --destructive: oklch(0.66 0.22 22);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.66 0.2 277);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-image: var(--gradient-mesh);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+}
+
+@utility text-gradient {
+  background: linear-gradient(135deg, oklch(0.99 0 0), oklch(0.78 0.12 300));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility surface-card {
+  background: linear-gradient(180deg, oklch(1 0 0 / 4%), oklch(1 0 0 / 1%)),
+    var(--color-card);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+}
+
+@utility btn-primary {
+  background: var(--gradient-primary);
+  color: var(--color-primary-foreground);
+  box-shadow: var(--shadow-glow);
+  transition: transform 200ms ease, filter 200ms ease, box-shadow 200ms ease;
+  &:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+  &:active {
+    transform: translateY(0);
+  }
+  &:disabled {
+    opacity: 0.65;
+    transform: none;
+    filter: none;
+  }
+}
+
+@utility ring-grid {
+  background-image:
+    linear-gradient(oklch(1 0 0 / 4%) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(1 0 0 / 4%) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(80% 70% at 50% 30%, black, transparent);
+}
+
+@keyframes dropPulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 45%, transparent); }
+  50% { box-shadow: 0 0 0 14px color-mix(in oklch, var(--primary) 0%, transparent); }
+}
+@utility animate-drop-pulse {
+  animation: dropPulse 1.6s ease-out infinite;
+}
