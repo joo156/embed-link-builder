@@ -1,4 +1,4 @@
-# 🖼️ ImgBridge — Embed Link Builder
+# ImgBridge — Embed Link Builder
 
 [![Deploy with Vercel](https://img.shields.io/badge/Deploy-Vercel-black?style=flat-square&logo=vercel)](https://embed-link-builder.vercel.app)
 [![React](https://img.shields.io/badge/React-19-blue?style=flat-square&logo=react)](https://react.dev)
@@ -11,7 +11,7 @@
 
 ---
 
-## ✨ Features
+## Features
 
 * **Drag & Drop Upload:** Seamless file-handling interface allowing users to drop images or click to select files (supports PNG, JPG, GIF, WEBP up to 24MB).
 * **Multi-Format Link Generation:** Generate everything you need for sharing in one click:
@@ -26,7 +26,7 @@
 
 ---
 
-## 🛠️ Built With
+## Built With
 
 * **Core Framework:** [React 19](https://react.dev/) & [TanStack Start](https://tanstack.com/start) (utilizing Vinxi & Nitro)
 * **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) with custom animations and variables
@@ -34,7 +34,7 @@
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 * **Node.js** v20 or later
@@ -68,7 +68,7 @@
 
 ---
 
-## 📦 Production & Deployment
+## Production & Deployment
 
 ### Build Locally
 To compile the production bundle (generates assets and Nitro SSR handlers inside the `.output` directory):
@@ -94,5 +94,5 @@ ImgBridge is pre-configured for seamless, zero-configuration deployments on Verc
 
 ---
 
-## 📄 License
+## License
 This project is open-source and available under the [MIT License](LICENSE).
